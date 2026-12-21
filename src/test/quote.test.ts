@@ -1,0 +1,83 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  buildQuoteMessage,
+  buildWhatsappUrl,
+  emptyQuote,
+  validateQuote,
+  type QuoteValues,
+} from "@/lib/quote";
+
+const labels = {
+  greeting: "Bună ziua! Aș dori o ofertă.",
+  name: "Nume",
+  phone: "Telefon",
+  service: "Serviciu",
+  area: "Zona",
+  propertyType: "Tipul proprietății",
+  surface: "Suprafața",
+  message: "Mesaj",
+};
+
+const valid: QuoteValues = {
+  name: "Ana Popescu",
+  phone: "0712 345 678",
+  service: "residential",
+  area: "Sector 3",
+  propertyType: "apartment",
+  surface: "",
+  message: "",
+};
+
+describe("quote request", () => {
+  it("never produces a WhatsApp link when no number is configured", () => {
+    expect(buildWhatsappUrl("", "hello")).toBeNull();
+    expect(buildWhatsappUrl("TBD", "hello")).toBeNull();
+  });
+
+  it("opens a chat with the configured number and the prepared message", () => {
+    expect(buildWhatsappUrl("+40 753 801 067", "Bună ziua & salut")).toBe(
+      "https://wa.me/40753801067?text=Bun%C4%83%20ziua%20%26%20salut",
+    );
+  });
+
+  it("puts every submitted detail in the message and leaves out empty optional ones", () => {
+    const display = { service: "Curățenie rezidențială", propertyType: "Apartament" };
+    const short = buildQuoteMessage(valid, labels, display);
+    expect(short).toContain("Nume: Ana Popescu");
+    expect(short).toContain("Telefon: 0712 345 678");
+    expect(short).toContain("Serviciu: Curățenie rezidențială");
+    expect(short).toContain("Zona: Sector 3");
+    expect(short).toContain("Tipul proprietății: Apartament");
+    expect(short).not.toContain("Suprafața");
+    expect(short).not.toContain("Mesaj:");
+
+    const full = buildQuoteMessage({ ...valid, surface: "80", message: "După renovare" }, labels, display);
+    expect(full).toContain("Suprafața: 80 m²");
+    expect(full).toContain("Mesaj: După renovare");
+  });
+
+  it("requires name, phone, service, area and property type", () => {
+    const result = validateQuote(emptyQuote);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors).toEqual({
+      name: "required",
+      phone: "required",
+      service: "required",
+      area: "required",
+      propertyType: "required",
+    });
+  });
+
+  it("rejects a phone number that is not a phone number and a non-numeric surface", () => {
+    const result = validateQuote({ ...valid, phone: "abc123", surface: "mare" });
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors).toEqual({ phone: "invalidPhone", surface: "invalidSurface" });
+  });
+
+  it("accepts a complete request with the optional fields empty", () => {
+    expect(validateQuote(valid)).toEqual({ ok: true, values: valid });
+  });
+});

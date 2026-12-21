@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -81,21 +82,30 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "FirstVille Cleaning Services — Curățenie în București" },
+      {
+        name: "description",
+        content:
+          "Servicii profesionale de curățenie pentru locuințe și spații comerciale în București și împrejurimi.",
+      },
+      { name: "author", content: "FirstVille Cleaning Services" },
+      { name: "theme-color", content: "#173F35" },
+      { property: "og:site_name", content: "FirstVille Cleaning Services" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -105,8 +115,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // The page is Romanian by default; ?lang=en switches it to English.
+  const isEnglish = useRouterState({
+    select: (state) => new URLSearchParams(state.location.searchStr).get("lang") === "en",
+  });
   return (
-    <html lang="en">
+    <html lang={isEnglish ? "en" : "ro"}>
       <head>
         <HeadContent />
       </head>
