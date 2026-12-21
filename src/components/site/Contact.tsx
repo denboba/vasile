@@ -16,6 +16,7 @@ export function Contact() {
   const [form, setForm] = useState<FormState>({ ...initial, service: selectedService });
   const [error, setError] = useState("");
   const [prepared, setPrepared] = useState("");
+  const [preparedUrl, setPreparedUrl] = useState("");
   useEffect(() => { if (selectedService) setForm((v) => ({ ...v, service: selectedService })); }, [selectedService]);
   const update = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((v) => ({ ...v, [key]: value })); setError("");
@@ -39,7 +40,11 @@ export function Contact() {
     ];
     const message = lines.join("\n"); setPrepared(message);
     const number = business.contact.whatsapp.replace(/\D/g, "");
-    if (number) window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    if (number) {
+      const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+      setPreparedUrl(url);
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
   }
   const number = business.contact.whatsapp.replace(/\D/g, "");
   return (
@@ -93,7 +98,7 @@ export function Contact() {
                 </label>
               </div>
               {error ? <p role="alert" className="mt-5 text-sm text-destructive">{error}</p> : null}
-              {prepared ? <div role="status" className="mt-5 flex gap-3 border border-border p-4 text-sm"><CheckCircle2 className="size-5 shrink-0 text-primary" /><p>{t.contact.result.readyText}</p></div> : null}
+              {prepared ? <div role="status" className="mt-5 flex gap-3 border border-border p-4 text-sm"><CheckCircle2 className="size-5 shrink-0 text-primary" /><div><p>{t.contact.result.readyText}</p>{preparedUrl ? <a href={preparedUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex font-medium text-primary underline underline-offset-4">WhatsApp</a> : null}</div></div> : null}
               <Button type="submit" size="xl" className="mt-7 w-full">{t.contact.form.submit}<ArrowUpRight className="size-4" /></Button>
               <p className="mt-4 text-xs leading-relaxed text-muted-foreground">{t.contact.form.privacy}</p>
             </form>
