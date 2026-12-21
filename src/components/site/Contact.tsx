@@ -238,6 +238,56 @@ export function Contact() {
                     </span>
                   ) : null}
                 </label>
+                <label htmlFor="quote-location" className="grid gap-2 text-sm font-medium">
+                  {t.contact.form.location}{" "}
+                  <span className="font-normal text-muted-foreground">
+                    ({t.contact.form.optional})
+                  </span>
+                  <input
+                    id="quote-location"
+                    autoComplete="address-level2"
+                    maxLength={100}
+                    aria-invalid={Boolean(errors.location)}
+                    aria-describedby={errors.location ? "quote-location-error" : undefined}
+                    value={form.location}
+                    onChange={(event) => update("location", event.target.value)}
+                    placeholder={t.contact.form.locationPlaceholder}
+                    className="h-12 min-w-0 rounded-md border border-input bg-background px-3 font-normal outline-none transition-colors placeholder:text-muted-foreground/65 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring"
+                  />
+                  {errors.location ? (
+                    <span
+                      id="quote-location-error"
+                      className="text-xs font-normal text-destructive"
+                    >
+                      {fieldError("location")}
+                    </span>
+                  ) : null}
+                </label>
+                <label htmlFor="quote-preferredDate" className="grid gap-2 text-sm font-medium">
+                  {t.contact.form.preferredDate}{" "}
+                  <span className="font-normal text-muted-foreground">
+                    ({t.contact.form.optional})
+                  </span>
+                  <input
+                    id="quote-preferredDate"
+                    type="date"
+                    aria-invalid={Boolean(errors.preferredDate)}
+                    aria-describedby={
+                      errors.preferredDate ? "quote-preferredDate-error" : undefined
+                    }
+                    value={form.preferredDate}
+                    onChange={(event) => update("preferredDate", event.target.value)}
+                    className="h-12 min-w-0 rounded-md border border-input bg-background px-3 font-normal outline-none transition-colors focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring"
+                  />
+                  {errors.preferredDate ? (
+                    <span
+                      id="quote-preferredDate-error"
+                      className="text-xs font-normal text-destructive"
+                    >
+                      {fieldError("preferredDate")}
+                    </span>
+                  ) : null}
+                </label>
                 <label
                   htmlFor="quote-message"
                   className="grid gap-2 text-sm font-medium sm:col-span-2"
@@ -273,7 +323,8 @@ export function Contact() {
                 <div role="status" className="mt-5 flex gap-3 border border-border p-4 text-sm">
                   <CheckCircle2 className="size-5 shrink-0 text-primary" aria-hidden="true" />
                   <div>
-                    <p>{t.contact.result.readyText}</p>
+                    <p className="font-medium">{t.contact.result.readyTitle}</p>
+                    <p className="mt-1">{t.contact.result.readyText}</p>
                     <a
                       href={preparedUrl}
                       target="_blank"

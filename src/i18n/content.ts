@@ -1,7 +1,7 @@
 export type Lang = "ro" | "en";
 
 export type ServiceId =
-  "residential" | "office" | "commercial" | "deep" | "maintenance" | "postConstruction";
+  "residential" | "office" | "commercial" | "deep" | "maintenance" | "postConstruction" | "eco";
 
 export type PropertyId = "apartment" | "house" | "office" | "commercial" | "other";
 
@@ -12,6 +12,7 @@ export const serviceIds: readonly ServiceId[] = [
   "deep",
   "maintenance",
   "postConstruction",
+  "eco",
 ];
 
 export const propertyIds: readonly PropertyId[] = [
@@ -24,9 +25,9 @@ export const propertyIds: readonly PropertyId[] = [
 
 const ro = {
   meta: {
-    title: "FirstVille Cleaning Services — Servicii de curățenie în București",
+    title: "Curățenie în București și împrejurimi | FirstVille",
     description:
-      "Servicii profesionale de curățenie pentru locuințe, birouri și spații comerciale în București și împrejurimi. Soluții ecologice. Solicită o ofertă gratuită.",
+      "Curățenie profesională pentru locuințe, birouri și spații comerciale în București. Curățenie în profunzime, întreținere și după renovare. Cere o ofertă gratuită.",
   },
   nav: {
     home: "Acasă",
@@ -43,57 +44,72 @@ const ro = {
   },
   hero: {
     label: "Servicii profesionale de curățenie",
-    title: "Un spațiu curat. O stare de bine.",
+    title: "Curățenie profesională. Grijă pentru spațiul tău.",
     text: "Servicii profesionale de curățenie pentru locuințe și spații comerciale în București și împrejurimi.",
     primary: "Solicită o ofertă gratuită",
     secondary: "Descoperă serviciile",
     facts: ["București și împrejurimi", "Locuințe și spații comerciale", "Ofertă gratuită"],
-    imageAlt: "Living luminos și impecabil într-un apartament contemporan",
+    imageAlt: "O persoană curățând un blat de bucătărie cu o lavetă și un pulverizator",
+    imageNote: "Fotografie ilustrativă; nu prezintă personalul FirstVille.",
   },
   services: {
     label: "Servicii",
-    title: "Curățenie făcută cu atenție.",
-    text: "Fiecare spațiu merită atenție. Descoperă serviciile noastre de curățenie adaptate nevoilor tale.",
+    title: "Curățenie adaptată spațiului tău.",
+    text: "De la întreținerea regulată la curățenia în profunzime, discutăm nevoile locuinței sau spațiului comercial.",
     link: "Solicită o ofertă",
+    imageNote:
+      "Fotografii ilustrative; nu prezintă personalul FirstVille sau lucrări realizate de companie.",
     items: [
       {
         id: "residential" as ServiceId,
         title: "Curățenie rezidențială",
-        text: "Curățenie profesională pentru case și apartamente, ca să te bucuri de un cămin îngrijit.",
-        alt: "Bucătărie modernă, curată, cu blat liber și lumină naturală",
+        text: "Curățenie pentru apartamente și case, cu cerințele discutate în funcție de spațiu.",
+        alt: "Persoană aspirând un covor într-o cameră",
       },
       {
-        id: "office" as ServiceId,
-        title: "Curățenie birouri",
-        text: "Soluții de curățenie pentru birouri și spații comerciale, pentru un mediu de lucru ordonat.",
-        alt: "Birou modern, ordonat, cu posturi de lucru curate",
+        id: "commercial" as ServiceId,
+        title: "Curățenie birouri și spații comerciale",
+        text: "Curățenie pentru birouri și spații comerciale, cu detaliile discutate în funcție de proprietate.",
+        alt: "Lucrător măturând pardoseala într-un spațiu de birou cu rafturi și dosare",
       },
       {
         id: "deep" as ServiceId,
         title: "Curățenie în profunzime",
         text: "Curățenie temeinică pentru spațiile care au nevoie de mai multă atenție.",
-        alt: "Mână cu mănușă curățând o suprafață cu o lavetă",
+        alt: "Mâini în mănuși curățând o suprafață cu un burete și un pulverizator",
       },
       {
         id: "postConstruction" as ServiceId,
         title: "Curățenie după construcții",
-        text: "Curățenie după lucrări de renovare și construcție, pentru un spațiu gata de folosit.",
-        alt: "Living luminos, amenajat în tonuri neutre — imagine ilustrativă",
+        text: "Curățenie după renovare sau construcție, adaptată stării și cerințelor spațiului.",
+        alt: "Aspirator industrial într-o cameră aflată în renovare",
+      },
+      {
+        id: "maintenance" as ServiceId,
+        title: "Întreținere regulată",
+        text: "Curățenie regulată pentru locuințe, birouri și spații comerciale.",
+        alt: "Persoană ștergând o masă cu o lavetă",
+      },
+      {
+        id: "eco" as ServiceId,
+        title: "Soluții de curățenie ecologice",
+        text: "Discută cu noi despre soluțiile ecologice și opțiunile potrivite pentru lucrarea ta.",
+        alt: "Persoană cu mănuși curățând o masă într-un spațiu interior modern",
       },
     ],
-    also: "Oferim și curățenie regulată de întreținere, pentru locuințe și spații comerciale.",
-    alsoLink: "Întreabă-ne despre întreținerea regulată",
+    also: "Cerințele speciale, frecvența și detaliile proprietății pot fi discutate înainte de ofertă.",
+    alsoLink: "Discută cerințele tale",
   },
   about: {
     label: "Despre noi",
-    title: "Mai mult decât curățenie. Grijă pentru spațiul tău.",
+    title: "Curățenie atentă, potrivită fiecărui spațiu.",
     paragraphs: [
-      "FirstVille Cleaning Services oferă soluții de curățenie rezidențială și comercială în București și în zonele limitrofe — de la apartamente și case, la birouri și spații comerciale.",
-      "Ne specializăm în curățenie în profunzime, curățenia birourilor, întreținere regulată și curățenie după construcții. Punem accent pe soluții de curățenie ecologice și adaptăm fiecare serviciu la spațiul și la programul tău.",
+      "FirstVille Cleaning Services oferă servicii de curățenie rezidențială și comercială în București și împrejurimi — pentru apartamente, case, birouri și spații comerciale.",
+      "Poți discuta tipul de curățenie, frecvența și cerințele specifice proprietății. Sunt disponibile curățenie în profunzime, întreținere regulată, curățenie după renovare și soluții de curățenie ecologice.",
     ],
     points: [
-      "Locuințe și spații comerciale",
-      "Soluții de curățenie ecologice",
+      "Locuințe, birouri și spații comerciale",
+      "Cerințe discutate pentru spațiul tău",
       "Ofertă gratuită, la cerere",
     ],
     cta: "Solicită o ofertă gratuită",
@@ -101,23 +117,23 @@ const ro = {
   },
   why: {
     label: "De ce FirstVille",
-    title: "Ce găsești la noi.",
+    title: "Servicii clare, detalii discutate.",
     items: [
       {
-        title: "Servicii rezidențiale și comerciale",
-        text: "Aceeași echipă pentru acasă și pentru birou: apartamente, case, birouri și spații comerciale.",
+        title: "Pentru locuințe și spații comerciale",
+        text: "Curățenie pentru apartamente, case, birouri și spații comerciale în București și împrejurimi.",
       },
       {
-        title: "Soluții de curățenie ecologice",
-        text: "Ne orientăm către soluții de curățenie ecologice, cu grijă pentru spațiul în care trăiești și lucrezi.",
+        title: "Atenție la detalii",
+        text: "Discutăm zonele importante și cerințele proprietății tale înainte de a pregăti oferta.",
       },
       {
-        title: "Servicii adaptate nevoilor tale",
-        text: "De la o curățenie în profunzime la întreținere regulată — stabilim împreună ce are nevoie spațiul tău.",
+        title: "Servicii adaptate spațiului",
+        text: "Poți solicita curățenie în profunzime, întreținere regulată ori curățenie după construcții, în funcție de ce are nevoie spațiul.",
       },
       {
-        title: "Ofertă gratuită",
-        text: "Ne spui ce ai nevoie și primești o ofertă gratuită. Fiabil și accesibil, așa cum ne dorim să fim.",
+        title: "Ofertă gratuită și soluții ecologice",
+        text: "Solicită o ofertă gratuită și discută despre cerințele tale și opțiunile de curățenie ecologice.",
       },
     ],
   },
@@ -154,13 +170,17 @@ const ro = {
   },
   area: {
     label: "Zona deservită",
-    title: "Suntem în București și împrejurimi.",
-    text: "Deservim Bucureștiul și zonele limitrofe. Dacă nu ești sigur că ajungem și la tine, scrie-ne și îți confirmăm.",
-    cta: "Verifică zona ta",
+    title: "București și zonele din jur.",
+    text: "Bucureștiul este zona principală de servicii. Pentru zonele din apropiere, disponibilitatea se confirmă la cerere.",
+    cta: "Solicită o ofertă",
+    primaryLabel: "Zonă principală",
     city: "București",
-    surroundings: "Împrejurimi",
-    mapAlt: "Reprezentare stilizată a zonei deservite: București și împrejurimi",
-    mapTitle: "Hartă FirstVille Cleaning Services",
+    surroundings:
+      "Serviciile sunt orientate în principal către București; disponibilitatea în zonele din jur se confirmă individual.",
+    availabilityNote: "Verifică zona ta pe WhatsApp înainte de a solicita oferta.",
+    whatsappCta: "Verifică zona pe WhatsApp",
+    whatsappGreeting:
+      "Bună ziua! Aș dori să verific dacă zona mea este acoperită de serviciile FirstVille.",
   },
   faq: {
     label: "Întrebări frecvente",
@@ -189,8 +209,8 @@ const ro = {
         a: "Da, oferim curățenie după construcții și renovări. Pentru detalii despre ce include serviciul în cazul tău, contactează-ne.",
       },
       {
-        q: "Folosiți soluții de curățenie ecologice?",
-        a: "FirstVille pune accent pe soluții de curățenie ecologice. Pentru detalii despre produsele folosite la lucrarea ta, contactează-ne.",
+        q: "Pot solicita soluții de curățenie ecologice?",
+        a: "Scrie-ne pentru a discuta opțiunile de curățenie ecologice și cerințele lucrării. Produsele folosite se confirmă pentru fiecare lucrare.",
       },
     ],
   },
@@ -226,11 +246,15 @@ const ro = {
       surface: "Suprafața aproximativă",
       surfacePlaceholder: "ex. 80",
       surfaceUnit: "m²",
+      location: "Oraș / zonă",
+      locationPlaceholder: "București sau localitatea ta",
+      preferredDate: "Data preferată",
       optional: "opțional",
       message: "Mesaj suplimentar",
-      messagePlaceholder: "Detalii utile: număr de camere, data dorită, cerințe speciale…",
+      messagePlaceholder: "Detalii utile: numărul de camere, cerințe speciale…",
       submit: "Solicită oferta",
-      privacy: "Datele rămân pe dispozitivul tău până când trimiți mesajul din WhatsApp.",
+      privacy:
+        "Acest site nu trimite solicitarea către FirstVille. WhatsApp se deschide cu mesajul pregătit; apasă „Trimite” pentru a-l trimite.",
       errorSummary: "Verifică, te rugăm, câmpurile marcate.",
     },
     errors: {
@@ -239,11 +263,12 @@ const ro = {
       tooLong: "Textul este prea lung.",
       invalidPhone: "Introdu un număr de telefon valid.",
       invalidSurface: "Introdu suprafața în metri pătrați, doar cifre.",
+      invalidDate: "Introdu o dată validă.",
     },
     result: {
       readyTitle: "Mesajul tău este pregătit.",
       readyText:
-        "Mesajul este pregătit. Dacă WhatsApp nu s-a deschis automat, folosește linkul de mai jos, apoi apasă „Trimite” în WhatsApp.",
+        "Solicitarea ta de ofertă este pregătită; aceasta nu confirmă o rezervare. Dacă WhatsApp nu s-a deschis automat, folosește linkul de mai jos, apoi apasă „Trimite” în WhatsApp.",
       open: "Deschide WhatsApp",
     },
     message: {
@@ -253,6 +278,8 @@ const ro = {
       service: "Serviciu",
       propertyType: "Tipul proprietății",
       surface: "Suprafața aproximativă",
+      location: "Locație",
+      preferredDate: "Data preferată",
       message: "Mesaj",
     },
     directGreeting:
@@ -265,6 +292,7 @@ const ro = {
     deep: "Curățenie în profunzime",
     maintenance: "Întreținere regulată",
     postConstruction: "Curățenie după construcții",
+    eco: "Soluții de curățenie ecologice",
   } satisfies Record<ServiceId, string>,
   propertyNames: {
     apartment: "Apartament",
@@ -296,9 +324,9 @@ export type Content = typeof ro;
 
 const en: Content = {
   meta: {
-    title: "FirstVille Cleaning Services — Cleaning services in Bucharest",
+    title: "Cleaning Services in Bucharest and Nearby Areas | FirstVille",
     description:
-      "Professional cleaning for homes, offices and commercial spaces in Bucharest and surrounding areas. Ecological solutions. Request a free quote.",
+      "Professional cleaning for homes, offices and commercial spaces in Bucharest. Deep, regular and post-renovation cleaning. Request a free quote.",
   },
   nav: {
     home: "Home",
@@ -315,57 +343,72 @@ const en: Content = {
   },
   hero: {
     label: "Professional cleaning services",
-    title: "A clean space. A sense of well-being.",
+    title: "Professional cleaning. Care for your space.",
     text: "Professional cleaning services for homes and commercial spaces in Bucharest and surrounding areas.",
     primary: "Request a free quote",
     secondary: "Discover our services",
     facts: ["Bucharest and surroundings", "Homes and commercial spaces", "Free quote"],
-    imageAlt: "Bright, spotless living room in a contemporary apartment",
+    imageAlt: "A person cleaning a kitchen counter with a cloth and spray bottle",
+    imageNote: "Illustrative photo; it does not show FirstVille staff.",
   },
   services: {
     label: "Services",
-    title: "Cleaning done with care.",
-    text: "Every space deserves attention. Discover our cleaning services, adapted to your needs.",
+    title: "Cleaning adapted to your space.",
+    text: "From regular maintenance to deep cleaning, we discuss what your home or commercial space needs.",
     link: "Request a quote",
+    imageNote:
+      "Illustrative photos; they do not show FirstVille staff or work carried out by the company.",
     items: [
       {
         id: "residential",
         title: "Residential cleaning",
-        text: "Professional cleaning for houses and apartments, so you can enjoy a well-kept home.",
-        alt: "Clean modern kitchen with a clear worktop and natural light",
+        text: "Cleaning for apartments and houses, with requirements discussed for each space.",
+        alt: "A person vacuuming a carpet indoors",
       },
       {
-        id: "office",
-        title: "Office cleaning",
-        text: "Cleaning solutions for offices and commercial spaces, for an orderly place to work.",
-        alt: "Tidy modern office with clean workstations",
+        id: "commercial",
+        title: "Office and commercial cleaning",
+        text: "Cleaning for offices and commercial spaces, with details discussed for the property.",
+        alt: "A worker sweeping the floor in an office with shelves and files",
       },
       {
         id: "deep",
         title: "Deep cleaning",
         text: "Thorough cleaning for spaces that need extra attention.",
-        alt: "Gloved hand cleaning a surface with a cloth",
+        alt: "Gloved hands cleaning a surface with a sponge and spray bottle",
       },
       {
         id: "postConstruction",
         title: "Post-construction cleaning",
-        text: "Cleaning after renovation and construction work, for a space that is ready to use.",
-        alt: "Bright living room furnished in neutral tones — illustrative image",
+        text: "Cleaning after renovation or construction, adapted to the space and its requirements.",
+        alt: "An industrial vacuum cleaner in a room undergoing renovation",
+      },
+      {
+        id: "maintenance",
+        title: "Regular maintenance",
+        text: "Regular cleaning for homes, offices and commercial spaces.",
+        alt: "A person wiping a table with a cloth",
+      },
+      {
+        id: "eco",
+        title: "Ecological cleaning solutions",
+        text: "Ask us about ecological solutions and the options suited to your cleaning needs.",
+        alt: "A person wearing gloves cleaning a table in a modern interior",
       },
     ],
-    also: "We also offer regular maintenance cleaning for homes and commercial spaces.",
-    alsoLink: "Ask us about regular maintenance",
+    also: "Special requirements, cleaning frequency and property details can be discussed before a quote.",
+    alsoLink: "Discuss your requirements",
   },
   about: {
     label: "About us",
-    title: "More than cleaning. Care for your space.",
+    title: "Attentive cleaning for every space.",
     paragraphs: [
-      "FirstVille Cleaning Services offers residential and commercial cleaning in Bucharest and the surrounding areas — from apartments and houses to offices and commercial spaces.",
-      "We specialise in deep cleaning, office cleaning, regular maintenance and post-construction cleaning. We favour ecological cleaning solutions and adapt every service to your space and your schedule.",
+      "FirstVille Cleaning Services provides residential and commercial cleaning in Bucharest and surrounding areas — for apartments, houses, offices and commercial spaces.",
+      "You can discuss the type and frequency of cleaning and the specific requirements of your property. Services include deep cleaning, regular maintenance, post-renovation cleaning and ecological cleaning solutions.",
     ],
     points: [
-      "Homes and commercial spaces",
-      "Ecological cleaning solutions",
+      "Homes, offices and commercial spaces",
+      "Requirements discussed for your space",
       "Free quote on request",
     ],
     cta: "Request a free quote",
@@ -373,23 +416,23 @@ const en: Content = {
   },
   why: {
     label: "Why FirstVille",
-    title: "What you can expect.",
+    title: "Clear services. Details discussed.",
     items: [
       {
-        title: "Residential and commercial services",
-        text: "One team for home and work: apartments, houses, offices and commercial spaces.",
+        title: "For homes and commercial spaces",
+        text: "Cleaning for apartments, houses, offices and commercial spaces in Bucharest and nearby areas.",
       },
       {
-        title: "Ecological cleaning solutions",
-        text: "We favour ecological cleaning solutions, with care for the space you live and work in.",
+        title: "Attention to detail",
+        text: "We discuss the areas and requirements that matter for your property before preparing a quote.",
       },
       {
-        title: "Services adapted to your needs",
-        text: "From a deep clean to regular maintenance — we agree together on what your space needs.",
+        title: "Services adapted to your space",
+        text: "Ask about deep cleaning, regular maintenance or post-construction cleaning based on what your space needs.",
       },
       {
-        title: "Free quote",
-        text: "Tell us what you need and receive a free quote. Reliable and affordable, as we aim to be.",
+        title: "Free quote and ecological options",
+        text: "Request a free quote and discuss your requirements and ecological cleaning options.",
       },
     ],
   },
@@ -432,13 +475,17 @@ const en: Content = {
   },
   area: {
     label: "Service area",
-    title: "We are in Bucharest and surrounding areas.",
-    text: "We serve Bucharest and its surrounding areas. If you are not sure we cover your location, message us and we will confirm.",
-    cta: "Check your area",
+    title: "Bucharest and nearby areas.",
+    text: "Bucharest is the primary service area. Availability in surrounding areas is confirmed on request.",
+    cta: "Request a quote",
+    primaryLabel: "Primary service area",
     city: "Bucharest",
-    surroundings: "Surrounding areas",
-    mapAlt: "Stylised illustration of the service area: Bucharest and its surroundings",
-    mapTitle: "FirstVille Cleaning Services map",
+    surroundings:
+      "Services focus on Bucharest; availability in nearby areas is confirmed individually.",
+    availabilityNote: "Check your area on WhatsApp before requesting a quote.",
+    whatsappCta: "Check your area on WhatsApp",
+    whatsappGreeting:
+      "Hello! I would like to check whether my area is covered by FirstVille services.",
   },
   faq: {
     label: "Frequently asked questions",
@@ -467,8 +514,8 @@ const en: Content = {
         a: "Yes, we offer cleaning after construction and renovation work. For details on what the service includes in your case, contact us.",
       },
       {
-        q: "Do you use ecological cleaning solutions?",
-        a: "FirstVille favours ecological cleaning solutions. For details about the products used for your job, contact us.",
+        q: "Can I ask about ecological cleaning options?",
+        a: "Contact us to discuss ecological cleaning options and your job requirements. Products are confirmed for each job.",
       },
     ],
   },
@@ -504,11 +551,15 @@ const en: Content = {
       surface: "Approximate surface",
       surfacePlaceholder: "e.g. 80",
       surfaceUnit: "m²",
+      location: "Town / area",
+      locationPlaceholder: "Bucharest or your locality",
+      preferredDate: "Preferred date",
       optional: "optional",
       message: "Additional message",
-      messagePlaceholder: "Useful details: number of rooms, preferred date, special requests…",
+      messagePlaceholder: "Useful details: number of rooms, special requests…",
       submit: "Request the quote",
-      privacy: "Your details stay on your device until you send the message from WhatsApp.",
+      privacy:
+        "This site does not submit your request to FirstVille. WhatsApp opens with the message prepared; press “Send” to share it.",
       errorSummary: "Please check the highlighted fields.",
     },
     errors: {
@@ -517,11 +568,12 @@ const en: Content = {
       tooLong: "This text is too long.",
       invalidPhone: "Enter a valid phone number.",
       invalidSurface: "Enter the surface in square metres, digits only.",
+      invalidDate: "Enter a valid date.",
     },
     result: {
       readyTitle: "Your message is ready.",
       readyText:
-        "Your message is ready. If WhatsApp did not open automatically, use the link below, then press “Send” in WhatsApp.",
+        "Your quote request is ready; this does not confirm a booking. If WhatsApp did not open automatically, use the link below, then press “Send” in WhatsApp.",
       open: "Open WhatsApp",
     },
     message: {
@@ -531,6 +583,8 @@ const en: Content = {
       service: "Service",
       propertyType: "Type of property",
       surface: "Approximate surface",
+      location: "Location",
+      preferredDate: "Preferred date",
       message: "Message",
     },
     directGreeting: "Hello! I would like more information about FirstVille's cleaning services.",
@@ -542,6 +596,7 @@ const en: Content = {
     deep: "Deep cleaning",
     maintenance: "Regular maintenance",
     postConstruction: "Post-construction cleaning",
+    eco: "Ecological cleaning solutions",
   },
   propertyNames: {
     apartment: "Apartment",

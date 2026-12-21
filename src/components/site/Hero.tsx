@@ -19,7 +19,7 @@ export function Hero() {
         alt={t.hero.imageAlt}
         sizes="100vw"
         priority
-        className="absolute inset-0 -z-20 object-[68%_center] lg:object-center"
+        className="absolute inset-0 -z-20 object-[22%_center] sm:object-[34%_center] lg:object-center"
       />
       <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10" />
 
@@ -59,6 +59,9 @@ export function Hero() {
             </li>
           ))}
         </ul>
+        <p className="mt-5 max-w-[calc(100%-4.5rem)] text-xs leading-relaxed text-primary-foreground/75 sm:max-w-3xl">
+          {t.hero.imageNote}
+        </p>
       </div>
     </section>
   );

@@ -9,10 +9,18 @@ import { SectionHeading } from "./SectionHeading";
 export function Process() {
   const { t } = useSite();
   return (
-    <section aria-labelledby="process-title" className="bg-primary py-24 text-primary-foreground lg:py-36">
+    <section
+      aria-labelledby="process-title"
+      className="bg-primary py-24 text-primary-foreground lg:py-36"
+    >
       <div className="site-container">
         <Reveal>
-          <SectionHeading id="process-title" label={t.process.label} title={t.process.title} tone="inverse" />
+          <SectionHeading
+            id="process-title"
+            label={t.process.label}
+            title={t.process.title}
+            tone="inverse"
+          />
         </Reveal>
 
         <ol className="mt-16 grid gap-12 lg:mt-24 lg:grid-cols-3 lg:gap-0">
@@ -28,7 +36,9 @@ export function Process() {
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3 className="display-md mt-7">{step.title}</h3>
-                <p className="mt-4 max-w-sm leading-relaxed text-primary-foreground/72">{step.text}</p>
+                <p className="mt-4 max-w-sm leading-relaxed text-primary-foreground/72">
+                  {step.text}
+                </p>
               </Reveal>
             </li>
           ))}

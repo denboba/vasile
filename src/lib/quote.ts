@@ -1,6 +1,14 @@
 import { z } from "zod";
 
-export type QuoteField = "name" | "phone" | "service" | "propertyType" | "surface" | "message";
+export type QuoteField =
+  | "name"
+  | "phone"
+  | "service"
+  | "propertyType"
+  | "surface"
+  | "location"
+  | "preferredDate"
+  | "message";
 export type QuoteValues = Record<QuoteField, string>;
 
 export const emptyQuote: QuoteValues = {
@@ -9,12 +17,14 @@ export const emptyQuote: QuoteValues = {
   service: "",
   propertyType: "",
   surface: "",
+  location: "",
+  preferredDate: "",
   message: "",
 };
 
 /** Error codes; the UI maps them to localized text. */
 export type QuoteErrorCode =
-  "required" | "tooShort" | "tooLong" | "invalidPhone" | "invalidSurface";
+  "required" | "tooShort" | "tooLong" | "invalidPhone" | "invalidSurface" | "invalidDate";
 
 const text = (min: number, max: number) =>
   z.string().trim().min(1, "required").min(min, "tooShort").max(max, "tooLong");
@@ -43,8 +53,26 @@ const quoteSchema = z.object({
         (/^\d{1,6}([.,]\d{1,2})?$/.test(value) && Number(value.replace(",", ".")) > 0),
       { message: "invalidSurface" },
     ),
+  location: z.string().trim().max(100, "tooLong"),
+  preferredDate: z
+    .string()
+    .trim()
+    .max(10, "tooLong")
+    .refine((value) => value === "" || isValidIsoDate(value), { message: "invalidDate" }),
   message: z.string().trim().max(800, "tooLong"),
 });
+
+function isValidIsoDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return (
+    !Number.isNaN(parsed.getTime()) &&
+    parsed.getUTCFullYear() === year &&
+    parsed.getUTCMonth() + 1 === month &&
+    parsed.getUTCDate() === day
+  );
+}
 
 function countDigits(value: string): number {
   return value.replace(/\D/g, "").length;
@@ -72,6 +100,8 @@ export interface QuoteMessageLabels {
   service: string;
   propertyType: string;
   surface: string;
+  location: string;
+  preferredDate: string;
   message: string;
 }
 
@@ -90,6 +120,8 @@ export function buildQuoteMessage(
     `${labels.propertyType}: ${display.propertyType}`,
   ];
   if (values.surface) lines.push(`${labels.surface}: ${values.surface} m²`);
+  if (values.location) lines.push(`${labels.location}: ${values.location}`);
+  if (values.preferredDate) lines.push(`${labels.preferredDate}: ${values.preferredDate}`);
   if (values.message) lines.push(`${labels.message}: ${values.message}`);
   return lines.join("\n");
 }

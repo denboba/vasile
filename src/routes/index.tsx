@@ -14,6 +14,7 @@ import { ServiceArea } from "@/components/site/ServiceArea";
 import { Faq } from "@/components/site/Faq";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
+import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
 
 const siteOrigin = (import.meta.env["VITE_SITE_URL"] ?? "").replace(/\/$/, "");
 
@@ -49,20 +50,21 @@ export const Route = createFileRoute("/")({
             "@type": "CleaningService",
             name: business.name,
             ...(siteOrigin ? { url: siteOrigin } : {}),
-            areaServed: [
-              { "@type": "City", name: lang === "ro" ? "București" : "Bucharest" },
-              {
-                "@type": "AdministrativeArea",
-                name:
-                  lang === "ro" ? "Zonele limitrofe Bucureștiului" : "Areas surrounding Bucharest",
-              },
-            ],
+            ...(imageUrl ? { image: imageUrl } : {}),
+            areaServed: [{ "@type": "City", name: lang === "ro" ? "București" : "Bucharest" }],
             contactPoint: {
               "@type": "ContactPoint",
               contactType: "customer service",
               telephone: business.contact.whatsapp,
             },
-            serviceType: content[lang].serviceNames,
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: lang === "ro" ? "Servicii de curățenie" : "Cleaning services",
+              itemListElement: Object.values(content[lang].serviceNames).map((name) => ({
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name },
+              })),
+            },
           }),
         },
       ],
@@ -87,6 +89,7 @@ function Index() {
         <Faq />
         <Contact />
         <Footer />
+        <WhatsAppFloat />
       </main>
     </SiteProvider>
   );

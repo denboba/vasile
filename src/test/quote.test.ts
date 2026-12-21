@@ -15,6 +15,8 @@ const labels = {
   service: "Serviciu",
   propertyType: "Tipul proprietății",
   surface: "Suprafața",
+  location: "Locația",
+  preferredDate: "Data preferată",
   message: "Mesaj",
 };
 
@@ -24,6 +26,8 @@ const valid: QuoteValues = {
   service: "residential",
   propertyType: "apartment",
   surface: "",
+  location: "",
+  preferredDate: "",
   message: "",
 };
 
@@ -47,14 +51,24 @@ describe("quote request", () => {
     expect(short).toContain("Serviciu: Curățenie rezidențială");
     expect(short).toContain("Tipul proprietății: Apartament");
     expect(short).not.toContain("Suprafața");
+    expect(short).not.toContain("Locația:");
+    expect(short).not.toContain("Data preferată:");
     expect(short).not.toContain("Mesaj:");
 
     const full = buildQuoteMessage(
-      { ...valid, surface: "80", message: "După renovare" },
+      {
+        ...valid,
+        surface: "80",
+        location: "București",
+        preferredDate: "2027-05-15",
+        message: "După renovare",
+      },
       labels,
       display,
     );
     expect(full).toContain("Suprafața: 80 m²");
+    expect(full).toContain("Locația: București");
+    expect(full).toContain("Data preferată: 2027-05-15");
     expect(full).toContain("Mesaj: După renovare");
   });
 
@@ -75,6 +89,13 @@ describe("quote request", () => {
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(result.errors).toEqual({ phone: "invalidPhone", surface: "invalidSurface" });
+  });
+
+  it("rejects an impossible preferred calendar date", () => {
+    const result = validateQuote({ ...valid, preferredDate: "2027-02-30" });
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.errors).toEqual({ preferredDate: "invalidDate" });
   });
 
   it("accepts a complete request with the optional fields empty", () => {

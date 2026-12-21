@@ -12,10 +12,18 @@ export function LanguageSwitch({ className }: { className?: string }) {
   const { lang, setLang, t } = useSite();
   const navigate = useNavigate({ from: "/" });
   return (
-    <div role="group" aria-label={t.nav.language} className={cn("flex items-center text-[0.8125rem]", className)}>
+    <div
+      role="group"
+      aria-label={t.nav.language}
+      className={cn("flex items-center text-[0.8125rem]", className)}
+    >
       {options.map((option, index) => (
         <span key={option.lang} className="flex items-center">
-          {index > 0 ? <span aria-hidden="true" className="mx-1.5 opacity-40">/</span> : null}
+          {index > 0 ? (
+            <span aria-hidden="true" className="mx-1.5 opacity-40">
+              /
+            </span>
+          ) : null}
           <button
             type="button"
             lang={option.lang}
