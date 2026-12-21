@@ -1,3 +1,4 @@
+import { useNavigate } from "@tanstack/react-router";
 import { useSite } from "@/i18n/site-context";
 import type { Lang } from "@/i18n/content";
 import { cn } from "@/lib/utils";
@@ -9,6 +10,7 @@ const options: readonly { lang: Lang; label: string; name: string }[] = [
 
 export function LanguageSwitch({ className }: { className?: string }) {
   const { lang, setLang, t } = useSite();
+  const navigate = useNavigate({ from: "/" });
   return (
     <div role="group" aria-label={t.nav.language} className={cn("flex items-center text-[0.8125rem]", className)}>
       {options.map((option, index) => (
@@ -19,7 +21,13 @@ export function LanguageSwitch({ className }: { className?: string }) {
             lang={option.lang}
             aria-label={option.name}
             aria-pressed={lang === option.lang}
-            onClick={() => setLang(option.lang)}
+            onClick={() => {
+              setLang(option.lang);
+              void navigate({
+                search: (previous) => ({ ...previous, lang: option.lang }),
+                replace: true,
+              });
+            }}
             className={cn(
               "cursor-pointer px-1 py-2 font-medium tracking-[0.12em] transition-opacity duration-300",
               lang === option.lang
