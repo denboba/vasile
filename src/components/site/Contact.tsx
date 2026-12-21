@@ -12,7 +12,7 @@ type FormState = { name: string; phone: string; service: ServiceId | ""; area: s
 const initial: FormState = { name: "", phone: "", service: "", area: "", property: "", surface: "", message: "" };
 
 export function Contact() {
-  const { t, lang, selectedService, selectService } = useSite();
+  const { t, selectedService, selectService } = useSite();
   const [form, setForm] = useState<FormState>({ ...initial, service: selectedService });
   const [error, setError] = useState("");
   const [prepared, setPrepared] = useState("");
