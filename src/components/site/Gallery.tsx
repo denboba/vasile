@@ -20,7 +20,7 @@ const layout: readonly { image: SiteImage; wrapper: string; frame: string; sizes
     sizes: "(min-width: 1024px) 40vw, 50vw",
   },
   {
-    image: images.deep,
+    image: images.galleryDetail,
     wrapper: "col-span-1 lg:order-last lg:col-span-4",
     frame: "aspect-[4/5] lg:aspect-auto lg:h-[24rem]",
     sizes: "(min-width: 1024px) 32vw, 50vw",

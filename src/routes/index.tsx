@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect } from "react";
 import { business } from "@/config/business";
 import { content, type Lang } from "@/i18n/content";
 import { SiteProvider } from "@/i18n/site-provider";
-import { useSite } from "@/i18n/site-context";
+import { images } from "@/components/site/images";
 import { Navigation } from "@/components/site/Navigation";
 import { Hero } from "@/components/site/Hero";
 import { Services } from "@/components/site/Services";
@@ -16,12 +15,16 @@ import { Faq } from "@/components/site/Faq";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 
+const siteOrigin = (import.meta.env["VITE_SITE_URL"] ?? "").replace(/\/$/, "");
+
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>) => ({
-    lang: search.lang === "en" ? "en" as const : "ro" as const,
+    lang: search["lang"] === "en" ? ("en" as const) : ("ro" as const),
   }),
-  head: ({ search }) => {
-    const lang: Lang = search.lang === "en" ? "en" : "ro";
+  head: ({ match }) => {
+    const lang: Lang = match.search.lang === "en" ? "en" : "ro";
+    const canonical = siteOrigin ? `${siteOrigin}/?lang=${lang}` : undefined;
+    const imageUrl = siteOrigin ? `${siteOrigin}${images.hero.src}` : undefined;
     return {
       meta: [
         { title: content[lang].meta.title },
@@ -30,24 +33,48 @@ export const Route = createFileRoute("/")({
         { property: "og:title", content: content[lang].meta.title },
         { property: "og:description", content: content[lang].meta.description },
         { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary" },
+        { property: "og:locale", content: lang === "ro" ? "ro_RO" : "en_GB" },
+        ...(imageUrl ? [{ property: "og:image", content: imageUrl }] : []),
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: content[lang].meta.title },
+        { name: "twitter:description", content: content[lang].meta.description },
+        ...(imageUrl ? [{ name: "twitter:image", content: imageUrl }] : []),
+      ],
+      links: canonical ? [{ rel: "canonical", href: canonical }] : [],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CleaningService",
+            name: business.name,
+            ...(siteOrigin ? { url: siteOrigin } : {}),
+            areaServed: [
+              { "@type": "City", name: lang === "ro" ? "București" : "Bucharest" },
+              {
+                "@type": "AdministrativeArea",
+                name:
+                  lang === "ro" ? "Zonele limitrofe Bucureștiului" : "Areas surrounding Bucharest",
+              },
+            ],
+            contactPoint: {
+              "@type": "ContactPoint",
+              contactType: "customer service",
+              telephone: business.contact.whatsapp,
+            },
+            serviceType: content[lang].serviceNames,
+          }),
+        },
       ],
     };
   },
   component: Index,
 });
 
-function LanguageFromUrl() {
-  const { lang, setLang } = useSite();
-  const search = Route.useSearch();
-  useEffect(() => { const next = search.lang === "en" ? "en" : "ro"; if (lang !== next) setLang(next); }, [search.lang, lang, setLang]);
-  return null;
-}
-
 function Index() {
+  const { lang } = Route.useSearch();
   return (
-    <SiteProvider>
-      <LanguageFromUrl />
+    <SiteProvider initialLang={lang}>
       <main id="main">
         <Navigation />
         <Hero />

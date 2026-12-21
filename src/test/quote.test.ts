@@ -13,7 +13,6 @@ const labels = {
   name: "Nume",
   phone: "Telefon",
   service: "Serviciu",
-  area: "Zona",
   propertyType: "Tipul proprietății",
   surface: "Suprafața",
   message: "Mesaj",
@@ -23,7 +22,6 @@ const valid: QuoteValues = {
   name: "Ana Popescu",
   phone: "0712 345 678",
   service: "residential",
-  area: "Sector 3",
   propertyType: "apartment",
   surface: "",
   message: "",
@@ -47,17 +45,20 @@ describe("quote request", () => {
     expect(short).toContain("Nume: Ana Popescu");
     expect(short).toContain("Telefon: 0712 345 678");
     expect(short).toContain("Serviciu: Curățenie rezidențială");
-    expect(short).toContain("Zona: Sector 3");
     expect(short).toContain("Tipul proprietății: Apartament");
     expect(short).not.toContain("Suprafața");
     expect(short).not.toContain("Mesaj:");
 
-    const full = buildQuoteMessage({ ...valid, surface: "80", message: "După renovare" }, labels, display);
+    const full = buildQuoteMessage(
+      { ...valid, surface: "80", message: "După renovare" },
+      labels,
+      display,
+    );
     expect(full).toContain("Suprafața: 80 m²");
     expect(full).toContain("Mesaj: După renovare");
   });
 
-  it("requires name, phone, service, area and property type", () => {
+  it("requires only name, phone, service and property type", () => {
     const result = validateQuote(emptyQuote);
     expect(result.ok).toBe(false);
     if (result.ok) return;
@@ -65,7 +66,6 @@ describe("quote request", () => {
       name: "required",
       phone: "required",
       service: "required",
-      area: "required",
       propertyType: "required",
     });
   });

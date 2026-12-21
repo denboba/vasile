@@ -1,12 +1,7 @@
 export type Lang = "ro" | "en";
 
 export type ServiceId =
-  | "residential"
-  | "office"
-  | "commercial"
-  | "deep"
-  | "maintenance"
-  | "postConstruction";
+  "residential" | "office" | "commercial" | "deep" | "maintenance" | "postConstruction";
 
 export type PropertyId = "apartment" | "house" | "office" | "commercial" | "other";
 
@@ -77,13 +72,13 @@ const ro = {
         id: "deep" as ServiceId,
         title: "Curățenie în profunzime",
         text: "Curățenie temeinică pentru spațiile care au nevoie de mai multă atenție.",
-        alt: "Mână cu mănușă ștergând o chiuvetă albă cu o lavetă din microfibră",
+        alt: "Mână cu mănușă curățând o suprafață cu o lavetă",
       },
       {
         id: "postConstruction" as ServiceId,
         title: "Curățenie după construcții",
         text: "Curățenie după lucrări de renovare și construcție, pentru un spațiu gata de folosit.",
-        alt: "Cameră proaspăt renovată, cu parchet curat și pereți albi",
+        alt: "Living luminos, amenajat în tonuri neutre — imagine ilustrativă",
       },
     ],
     also: "Oferim și curățenie regulată de întreținere, pentru locuințe și spații comerciale.",
@@ -96,9 +91,13 @@ const ro = {
       "FirstVille Cleaning Services oferă soluții de curățenie rezidențială și comercială în București și în zonele limitrofe — de la apartamente și case, la birouri și spații comerciale.",
       "Ne specializăm în curățenie în profunzime, curățenia birourilor, întreținere regulată și curățenie după construcții. Punem accent pe soluții de curățenie ecologice și adaptăm fiecare serviciu la spațiul și la programul tău.",
     ],
-    points: ["Locuințe și spații comerciale", "Soluții de curățenie ecologice", "Ofertă gratuită, la cerere"],
+    points: [
+      "Locuințe și spații comerciale",
+      "Soluții de curățenie ecologice",
+      "Ofertă gratuită, la cerere",
+    ],
     cta: "Solicită o ofertă gratuită",
-    imageAlt: "Sticlă cu pulverizator, lavete împăturite, perie din lemn și o ramură de eucalipt",
+    imageAlt: "Mână cu mănușă pulverizând o soluție de curățenie pe o suprafață",
   },
   why: {
     label: "De ce FirstVille",
@@ -146,11 +145,11 @@ const ro = {
     title: "Spații în care e plăcut să intri.",
     note: "Imagini cu caracter ilustrativ.",
     items: [
-      { alt: "Living proaspăt curățat, cu fotoliu crem și măsuță din lemn", caption: "Living" },
-      { alt: "Dormitor liniștit, cu pat făcut și lenjerie albă și verde", caption: "Dormitor" },
-      { alt: "Aspirator, mop plat și găleată așezate ordonat într-un hol", caption: "Echipamente" },
-      { alt: "Sală de ședințe impecabilă, cu masă lungă din lemn", caption: "Sală de ședințe" },
-      { alt: "Chiuvetă albă ștearsă cu o lavetă din microfibră", caption: "Atenție la detalii" },
+      { alt: "Living luminos, amenajat în tonuri neutre", caption: "Living" },
+      { alt: "Dormitor cu pat făcut și decor în tonuri de verde și neutre", caption: "Dormitor" },
+      { alt: "Bucătărie modernă, cu insulă și blat de piatră", caption: "Bucătărie" },
+      { alt: "Interior de birou cu mobilier din lemn și posturi de lucru", caption: "Birou" },
+      { alt: "Mâini cu mănuși curățând o suprafață cu o lavetă", caption: "Curățenie în lucru" },
     ],
   },
   area: {
@@ -207,10 +206,11 @@ const ro = {
     notConfigured: "În curs de configurare",
     notConfiguredNotice: {
       whatsapp: "Demo: numărul de WhatsApp nu a fost configurat încă.",
-      phone: "Demo: numărul de telefon nu a fost configurat încă. Până atunci, scrie-ne pe WhatsApp.",
-      email: "Demo: adresa de e-mail nu a fost configurată încă. Până atunci, scrie-ne pe WhatsApp.",
+      phone:
+        "Demo: numărul de telefon nu a fost configurat încă. Până atunci, scrie-ne pe WhatsApp.",
+      email:
+        "Demo: adresa de e-mail nu a fost configurată încă. Până atunci, scrie-ne pe WhatsApp.",
     },
-    availability: "Program anunțat: 24 de ore",
     areaLine: "București și împrejurimi",
     form: {
       title: "Solicită o ofertă gratuită",
@@ -221,8 +221,6 @@ const ro = {
       phonePlaceholder: "07xx xxx xxx",
       service: "Tipul serviciului",
       servicePlaceholder: "Alege serviciul",
-      area: "Zona / localitatea",
-      areaPlaceholder: "ex. Sector 2, Voluntari",
       propertyType: "Tipul proprietății",
       propertyPlaceholder: "Alege tipul",
       surface: "Suprafața aproximativă",
@@ -245,27 +243,20 @@ const ro = {
     result: {
       readyTitle: "Mesajul tău este pregătit.",
       readyText:
-        "Am deschis WhatsApp cu detaliile completate. Apasă „Trimite” în WhatsApp pentru a ne transmite cererea.",
-      demoTitle: "Demo: mesajul nu a fost trimis.",
-      demoText:
-        "Numărul de WhatsApp al firmei nu a fost configurat încă. Mai jos este mesajul care ar fi fost pregătit.",
-      preview: "Mesajul pregătit",
+        "Mesajul este pregătit. Dacă WhatsApp nu s-a deschis automat, folosește linkul de mai jos, apoi apasă „Trimite” în WhatsApp.",
       open: "Deschide WhatsApp",
-      copy: "Copiază mesajul",
-      copied: "Mesaj copiat",
-      again: "Trimite altă cerere",
     },
     message: {
       greeting: "Bună ziua! Aș dori o ofertă pentru servicii de curățenie.",
       name: "Nume",
       phone: "Telefon",
       service: "Serviciu",
-      area: "Zona / localitatea",
       propertyType: "Tipul proprietății",
       surface: "Suprafața aproximativă",
       message: "Mesaj",
     },
-    directGreeting: "Bună ziua! Aș dori mai multe informații despre serviciile de curățenie FirstVille.",
+    directGreeting:
+      "Bună ziua! Aș dori mai multe informații despre serviciile de curățenie FirstVille.",
   },
   serviceNames: {
     residential: "Curățenie rezidențială",
@@ -353,13 +344,13 @@ const en: Content = {
         id: "deep",
         title: "Deep cleaning",
         text: "Thorough cleaning for spaces that need extra attention.",
-        alt: "Gloved hand wiping a white washbasin with a microfibre cloth",
+        alt: "Gloved hand cleaning a surface with a cloth",
       },
       {
         id: "postConstruction",
         title: "Post-construction cleaning",
         text: "Cleaning after renovation and construction work, for a space that is ready to use.",
-        alt: "Freshly renovated room with a clean wooden floor and white walls",
+        alt: "Bright living room furnished in neutral tones — illustrative image",
       },
     ],
     also: "We also offer regular maintenance cleaning for homes and commercial spaces.",
@@ -372,9 +363,13 @@ const en: Content = {
       "FirstVille Cleaning Services offers residential and commercial cleaning in Bucharest and the surrounding areas — from apartments and houses to offices and commercial spaces.",
       "We specialise in deep cleaning, office cleaning, regular maintenance and post-construction cleaning. We favour ecological cleaning solutions and adapt every service to your space and your schedule.",
     ],
-    points: ["Homes and commercial spaces", "Ecological cleaning solutions", "Free quote on request"],
+    points: [
+      "Homes and commercial spaces",
+      "Ecological cleaning solutions",
+      "Free quote on request",
+    ],
     cta: "Request a free quote",
-    imageAlt: "Spray bottle, folded cloths, a wooden brush and a sprig of eucalyptus",
+    imageAlt: "Gloved hand spraying a cleaning solution onto a surface",
   },
   why: {
     label: "Why FirstVille",
@@ -422,11 +417,17 @@ const en: Content = {
     title: "Spaces that feel good to walk into.",
     note: "Illustrative images.",
     items: [
-      { alt: "Freshly cleaned living room with a cream armchair and a wooden coffee table", caption: "Living room" },
-      { alt: "Calm bedroom with a made bed and white and green linen", caption: "Bedroom" },
-      { alt: "Vacuum cleaner, flat mop and bucket arranged neatly in a hallway", caption: "Equipment" },
-      { alt: "Immaculate meeting room with a long wooden table", caption: "Meeting room" },
-      { alt: "White washbasin wiped with a microfibre cloth", caption: "Attention to detail" },
+      {
+        alt: "Bright living room furnished in neutral tones",
+        caption: "Living room",
+      },
+      { alt: "Tidy bedroom with a made bed in neutral-toned linen", caption: "Bedroom" },
+      {
+        alt: "Modern kitchen with a central island and stone worktop",
+        caption: "Kitchen",
+      },
+      { alt: "Office interior with wood accents and workstations", caption: "Office" },
+      { alt: "Gloved hands cleaning a surface with a cloth", caption: "Cleaning in action" },
     ],
   },
   area: {
@@ -483,10 +484,11 @@ const en: Content = {
     notConfigured: "Not configured yet",
     notConfiguredNotice: {
       whatsapp: "Demo: the WhatsApp number has not been configured yet.",
-      phone: "Demo: the phone number has not been configured yet. Until then, message us on WhatsApp.",
-      email: "Demo: the email address has not been configured yet. Until then, message us on WhatsApp.",
+      phone:
+        "Demo: the phone number has not been configured yet. Until then, message us on WhatsApp.",
+      email:
+        "Demo: the email address has not been configured yet. Until then, message us on WhatsApp.",
     },
-    availability: "Advertised hours: 24 hours",
     areaLine: "Bucharest and surrounding areas",
     form: {
       title: "Request a free quote",
@@ -497,8 +499,6 @@ const en: Content = {
       phonePlaceholder: "07xx xxx xxx",
       service: "Type of service",
       servicePlaceholder: "Choose a service",
-      area: "Area / town",
-      areaPlaceholder: "e.g. Sector 2, Voluntari",
       propertyType: "Type of property",
       propertyPlaceholder: "Choose a type",
       surface: "Approximate surface",
@@ -521,22 +521,14 @@ const en: Content = {
     result: {
       readyTitle: "Your message is ready.",
       readyText:
-        "We opened WhatsApp with your details filled in. Press “Send” in WhatsApp to pass your request on to us.",
-      demoTitle: "Demo: the message was not sent.",
-      demoText:
-        "The company's WhatsApp number has not been configured yet. Below is the message that would have been prepared.",
-      preview: "Prepared message",
+        "Your message is ready. If WhatsApp did not open automatically, use the link below, then press “Send” in WhatsApp.",
       open: "Open WhatsApp",
-      copy: "Copy the message",
-      copied: "Message copied",
-      again: "Send another request",
     },
     message: {
       greeting: "Hello! I would like a quote for cleaning services.",
       name: "Name",
       phone: "Phone",
       service: "Service",
-      area: "Area / town",
       propertyType: "Type of property",
       surface: "Approximate surface",
       message: "Message",

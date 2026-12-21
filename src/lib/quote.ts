@@ -1,36 +1,23 @@
 import { z } from "zod";
 
-export type QuoteField =
-  | "name"
-  | "phone"
-  | "service"
-  | "area"
-  | "propertyType"
-  | "surface"
-  | "message";
-
+export type QuoteField = "name" | "phone" | "service" | "propertyType" | "surface" | "message";
 export type QuoteValues = Record<QuoteField, string>;
 
 export const emptyQuote: QuoteValues = {
   name: "",
   phone: "",
   service: "",
-  area: "",
   propertyType: "",
   surface: "",
   message: "",
 };
 
 /** Error codes; the UI maps them to localized text. */
-export type QuoteErrorCode = "required" | "tooShort" | "tooLong" | "invalidPhone" | "invalidSurface";
+export type QuoteErrorCode =
+  "required" | "tooShort" | "tooLong" | "invalidPhone" | "invalidSurface";
 
 const text = (min: number, max: number) =>
-  z
-    .string()
-    .trim()
-    .min(1, "required")
-    .min(min, "tooShort")
-    .max(max, "tooLong");
+  z.string().trim().min(1, "required").min(min, "tooShort").max(max, "tooLong");
 
 const quoteSchema = z.object({
   name: text(2, 80),
@@ -38,18 +25,24 @@ const quoteSchema = z.object({
     .string()
     .trim()
     .min(1, "required")
-    .refine((v) => /^\+?[\d\s().-]+$/.test(v) && countDigits(v) >= 7 && countDigits(v) <= 15, {
-      message: "invalidPhone",
-    }),
+    .refine(
+      (value) =>
+        /^\+?[\d\s().-]+$/.test(value) && countDigits(value) >= 7 && countDigits(value) <= 15,
+      {
+        message: "invalidPhone",
+      },
+    ),
   service: z.string().min(1, "required"),
-  area: text(2, 80),
   propertyType: z.string().min(1, "required"),
   surface: z
     .string()
     .trim()
-    .refine((v) => v === "" || (/^\d{1,6}([.,]\d{1,2})?$/.test(v) && Number(v.replace(",", ".")) > 0), {
-      message: "invalidSurface",
-    }),
+    .refine(
+      (value) =>
+        value === "" ||
+        (/^\d{1,6}([.,]\d{1,2})?$/.test(value) && Number(value.replace(",", ".")) > 0),
+      { message: "invalidSurface" },
+    ),
   message: z.string().trim().max(800, "tooLong"),
 });
 
@@ -77,13 +70,12 @@ export interface QuoteMessageLabels {
   name: string;
   phone: string;
   service: string;
-  area: string;
   propertyType: string;
   surface: string;
   message: string;
 }
 
-/** The WhatsApp text for a validated request. Optional fields left empty are omitted. */
+/** Build a WhatsApp message from a validated request; omit empty optional fields. */
 export function buildQuoteMessage(
   values: QuoteValues,
   labels: QuoteMessageLabels,
@@ -95,7 +87,6 @@ export function buildQuoteMessage(
     `${labels.name}: ${values.name}`,
     `${labels.phone}: ${values.phone}`,
     `${labels.service}: ${display.service}`,
-    `${labels.area}: ${values.area}`,
     `${labels.propertyType}: ${display.propertyType}`,
   ];
   if (values.surface) lines.push(`${labels.surface}: ${values.surface} m²`);
@@ -109,7 +100,7 @@ export function whatsappDigits(configured: string): string | null {
   return digits.length >= 8 && digits.length <= 15 ? digits : null;
 }
 
-/** A wa.me link, or null when no number is configured (never a made-up number). */
+/** A wa.me link, or null when no number is configured. */
 export function buildWhatsappUrl(configured: string, message?: string): string | null {
   const digits = whatsappDigits(configured);
   if (!digits) return null;
