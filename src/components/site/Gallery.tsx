@@ -59,7 +59,7 @@ export function Gallery() {
             return (
               <Reveal key={item.caption} className={slot.wrapper}>
                 <figure className="group">
-                  <div className={cn("overflow-hidden bg-muted", slot.frame)}>
+                  <div className={cn("overflow-hidden rounded-lg bg-muted", slot.frame)}>
                     <Photo
                       image={slot.image}
                       alt={item.alt}

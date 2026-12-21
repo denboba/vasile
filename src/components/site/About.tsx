@@ -10,11 +10,19 @@ import { Reveal } from "./Reveal";
 export function About() {
   const { t } = useSite();
   return (
-    <section id="about" aria-labelledby="about-title" className="scroll-mt-20 bg-muted py-24 lg:py-36">
+    <section
+      id="about"
+      aria-labelledby="about-title"
+      className="scroll-mt-20 bg-muted py-24 lg:py-36"
+    >
       <div className="site-container grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
         <Reveal className="lg:col-span-6">
-          <div className="aspect-[4/5] overflow-hidden bg-secondary">
-            <Photo image={images.about} alt={t.about.imageAlt} sizes="(min-width: 1024px) 46vw, 100vw" />
+          <div className="aspect-[4/5] overflow-hidden rounded-lg bg-secondary">
+            <Photo
+              image={images.about}
+              alt={t.about.imageAlt}
+              sizes="(min-width: 1024px) 46vw, 100vw"
+            />
           </div>
         </Reveal>
 
@@ -30,7 +38,10 @@ export function About() {
           </div>
           <ul className="mt-10 border-t border-foreground/12">
             {t.about.points.map((point) => (
-              <li key={point} className="flex items-center gap-4 border-b border-foreground/12 py-4">
+              <li
+                key={point}
+                className="flex items-center gap-4 border-b border-foreground/12 py-4"
+              >
                 <Check className="size-4 shrink-0 text-leaf" strokeWidth={1.5} aria-hidden="true" />
                 <span>{point}</span>
               </li>

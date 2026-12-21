@@ -62,7 +62,7 @@ export function Services() {
                     className="group block"
                     aria-label={`${item.title} — ${t.services.link}`}
                   >
-                    <div className={cn("overflow-hidden bg-muted", slot.frame)}>
+                    <div className={cn("overflow-hidden rounded-lg bg-muted", slot.frame)}>
                       <Photo
                         image={slot.image}
                         alt={item.alt}
@@ -76,7 +76,9 @@ export function Services() {
                       </span>
                       <div className="min-w-0">
                         <h3 className="display-md">{item.title}</h3>
-                        <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">{item.text}</p>
+                        <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">
+                          {item.text}
+                        </p>
                         <span className="mt-6 inline-flex items-center gap-2 border-b border-primary/30 pb-1 text-sm font-medium text-primary transition-colors duration-300 group-hover:border-primary">
                           {t.services.link}
                           <ArrowUpRight
@@ -101,7 +103,10 @@ export function Services() {
             className="group inline-flex shrink-0 items-center gap-2 border-b border-primary/30 pb-1 text-sm font-medium text-primary transition-colors duration-300 hover:border-primary"
           >
             {t.services.alsoLink}
-            <ArrowUpRight className="size-4 transition-transform duration-500 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={1.5} />
+            <ArrowUpRight
+              className="size-4 transition-transform duration-500 ease-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              strokeWidth={1.5}
+            />
           </a>
         </Reveal>
       </div>

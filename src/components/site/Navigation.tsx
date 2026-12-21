@@ -2,7 +2,13 @@ import { Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { useSite } from "@/i18n/site-context";
 import { cn } from "@/lib/utils";
 
@@ -31,9 +37,9 @@ export function Navigation() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-[background-color,color,border-color] duration-500",
+        "fixed inset-x-0 top-0 z-40 transition-[background-color,color,border-color,box-shadow] duration-500",
         scrolled
-          ? "border-b border-border bg-background/92 text-foreground backdrop-blur-md"
+          ? "border-b border-border bg-background/95 text-foreground shadow-sm backdrop-blur-xl"
           : "border-b border-transparent text-primary-foreground",
       )}
     >
@@ -45,7 +51,12 @@ export function Navigation() {
       </a>
       <div className="site-container flex h-18 items-center justify-between gap-6 lg:h-22">
         <a href="#top" aria-label="FirstVille Cleaning Services" className="shrink-0">
-          <BrandMark />
+          <BrandMark
+            className={cn(
+              "transition-colors duration-500",
+              scrolled ? "text-foreground" : "text-primary-foreground",
+            )}
+          />
         </a>
 
         <nav aria-label={t.nav.primary} className="hidden items-center gap-9 lg:flex">

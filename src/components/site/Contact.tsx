@@ -87,13 +87,13 @@ export function Contact() {
             <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
               {t.contact.areaLine}
             </p>
-            <div className="mt-8 border-y border-border">
+            <div className="mt-8 rounded-xl border border-border bg-background px-5 py-4 shadow-sm">
               {number ? (
                 <a
                   href={number}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between gap-4 py-5"
+                  className="group flex min-h-14 items-center justify-between gap-4"
                 >
                   <span>
                     <span className="block text-sm text-muted-foreground">WhatsApp</span>
@@ -105,7 +105,7 @@ export function Contact() {
                   />
                 </a>
               ) : (
-                <p className="py-5 text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {t.contact.notConfiguredNotice.whatsapp}
                 </p>
               )}
@@ -114,7 +114,11 @@ export function Contact() {
             <BrandMark className="mt-8 text-primary" />
           </Reveal>
           <Reveal className="lg:col-span-7" delay={100}>
-            <form noValidate onSubmit={submit} className="bg-background p-6 sm:p-9 lg:p-10">
+            <form
+              noValidate
+              onSubmit={submit}
+              className="rounded-xl border border-border bg-background p-6 shadow-[0_18px_50px_-32px_rgba(23,63,53,0.38)] sm:p-9 lg:p-10"
+            >
               <h3 className="display-md">{t.contact.form.title}</h3>
               <p className="mt-3 text-sm text-muted-foreground">{t.contact.form.hint}</p>
               <div className="mt-8 grid gap-5 sm:grid-cols-2">
@@ -130,7 +134,7 @@ export function Contact() {
                     value={form.name}
                     onChange={(event) => update("name", event.target.value)}
                     placeholder={t.contact.form.namePlaceholder}
-                    className="h-12 min-w-0 border border-input bg-background px-3 font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="h-12 min-w-0 rounded-md border border-input bg-background px-3 font-normal outline-none transition-colors placeholder:text-muted-foreground/65 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring"
                   />
                   {errors.name ? (
                     <span id="quote-name-error" className="text-xs font-normal text-destructive">
@@ -152,7 +156,7 @@ export function Contact() {
                     value={form.phone}
                     onChange={(event) => update("phone", event.target.value)}
                     placeholder={t.contact.form.phonePlaceholder}
-                    className="h-12 min-w-0 border border-input bg-background px-3 font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="h-12 min-w-0 rounded-md border border-input bg-background px-3 font-normal outline-none transition-colors placeholder:text-muted-foreground/65 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring"
                   />
                   {errors.phone ? (
                     <span id="quote-phone-error" className="text-xs font-normal text-destructive">
@@ -169,7 +173,7 @@ export function Contact() {
                     aria-describedby={errors.service ? "quote-service-error" : undefined}
                     value={form.service}
                     onChange={(event) => update("service", event.target.value as ServiceId | "")}
-                    className="h-12 min-w-0 border border-input bg-background px-3 font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="h-12 min-w-0 rounded-md border border-input bg-background px-3 font-normal outline-none transition-colors focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <option value="">{t.contact.form.servicePlaceholder}</option>
                     {serviceIds.map((id) => (
@@ -195,7 +199,7 @@ export function Contact() {
                     onChange={(event) =>
                       update("propertyType", event.target.value as PropertyId | "")
                     }
-                    className="h-12 min-w-0 border border-input bg-background px-3 font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="h-12 min-w-0 rounded-md border border-input bg-background px-3 font-normal outline-none transition-colors focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <option value="">{t.contact.form.propertyPlaceholder}</option>
                     {propertyIds.map((id) => (
@@ -226,7 +230,7 @@ export function Contact() {
                     value={form.surface}
                     onChange={(event) => update("surface", event.target.value)}
                     placeholder={t.contact.form.surfacePlaceholder}
-                    className="h-12 min-w-0 border border-input bg-background px-3 font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="h-12 min-w-0 rounded-md border border-input bg-background px-3 font-normal outline-none transition-colors placeholder:text-muted-foreground/65 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring"
                   />
                   {errors.surface ? (
                     <span id="quote-surface-error" className="text-xs font-normal text-destructive">
@@ -251,7 +255,7 @@ export function Contact() {
                     value={form.message}
                     onChange={(event) => update("message", event.target.value)}
                     placeholder={t.contact.form.messagePlaceholder}
-                    className="min-w-0 resize-y border border-input bg-background px-3 py-3 font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="min-w-0 resize-y rounded-md border border-input bg-background px-3 py-3 font-normal outline-none transition-colors placeholder:text-muted-foreground/65 focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-ring"
                   />
                   {errors.message ? (
                     <span id="quote-message-error" className="text-xs font-normal text-destructive">

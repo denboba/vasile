@@ -9,11 +9,23 @@ interface SectionHeadingProps {
   tone?: "default" | "inverse";
 }
 
-export function SectionHeading({ id, label, title, text, className, tone = "default" }: SectionHeadingProps) {
+export function SectionHeading({
+  id,
+  label,
+  title,
+  text,
+  className,
+  tone = "default",
+}: SectionHeadingProps) {
   const inverse = tone === "inverse";
   return (
     <div className={cn("max-w-2xl", className)}>
-      <p className={cn("eyebrow", inverse ? "text-secondary" : "text-leaf")}>{label}</p>
+      <p
+        className={cn("eyebrow flex items-center gap-3", inverse ? "text-secondary" : "text-leaf")}
+      >
+        <span aria-hidden="true" className="h-px w-7 bg-current opacity-65" />
+        {label}
+      </p>
       <h2 id={id} className="display-lg mt-5">
         {title}
       </h2>
