@@ -37,10 +37,10 @@ export function LanguageSwitch({ className }: { className?: string }) {
               });
             }}
             className={cn(
-              "cursor-pointer px-1 py-2 font-medium tracking-[0.12em] transition-opacity duration-300",
+              "cursor-pointer px-1.5 py-3 font-semibold",
               lang === option.lang
-                ? "underline decoration-1 underline-offset-[6px]"
-                : "opacity-55 hover:opacity-100",
+                ? "underline decoration-accent decoration-[3px] underline-offset-[6px]"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             {option.label}

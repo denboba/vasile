@@ -4,6 +4,11 @@
  * shows a clear "not configured" notice instead of a made-up detail.
  */
 export const business = {
+  /**
+   * True while the site is only a proposal for the owner: shows a "demo" banner
+   * and hides the page from search engines. Set to false once the owner agrees.
+   */
+  demo: true,
   name: "FirstVille Cleaning Services",
   shortName: "FirstVille",
   city: "București",

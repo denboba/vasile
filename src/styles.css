@@ -10,12 +10,12 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * FirstVille design system: forest green, sage, warm off-white, charcoal.
- * All colors are oklch tokens; components use the semantic classes only.
+ * FirstVille design system: bottle green, white, and the yellow of a cleaning glove.
+ * Components use the semantic classes only.
  */
 
 @theme inline {
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius-sm: calc(var(--radius) - 1px);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 2px);
@@ -35,6 +35,8 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-leaf: var(--leaf);
+  --color-bubble: var(--bubble);
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -58,32 +60,28 @@
 }
 
 :root {
-  --radius: 0.125rem;
-  /* #F8F8F4 warm off-white */
-  --background: oklch(0.978 0.005 106.5);
-  /* #202923 deep charcoal */
-  --foreground: oklch(0.27 0.017 155.9);
-  --card: oklch(0.992 0.003 106.5);
+  --radius: 0.375rem;
+  --background: #ffffff;
+  --foreground: #14211d;
+  --card: #ffffff;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  /* #173F35 deep forest green */
-  --primary: oklch(0.336 0.049 174.3);
-  --primary-foreground: oklch(0.978 0.005 106.5);
-  /* #A9BEAD sage green */
-  --secondary: oklch(0.781 0.033 151);
-  --secondary-foreground: oklch(0.336 0.049 174.3);
-  --muted: oklch(0.948 0.011 135);
-  --muted-foreground: oklch(0.45 0.018 156);
-  --accent: oklch(0.928 0.02 150);
-  --accent-foreground: oklch(0.336 0.049 174.3);
-  /* muted natural green, for labels and small details */
-  --leaf: oklch(0.5 0.06 155);
+  --primary: #123d34;
+  --primary-foreground: #ffffff;
+  --secondary: #e7ece9;
+  --secondary-foreground: #14211d;
+  --muted: #f1f3f1;
+  --muted-foreground: #52605a;
+  --accent: #ffd23f;
+  --accent-foreground: #14211d;
+  --leaf: #2f6b4f;
+  --bubble: #dcf4d3;
   --destructive: oklch(0.5 0.17 27);
   --destructive-foreground: oklch(0.978 0.005 106.5);
-  --border: oklch(0.89 0.012 140);
-  --input: oklch(0.84 0.015 145);
-  --ring: oklch(0.336 0.049 174.3);
+  --border: #d9dfdc;
+  --input: #8a9791;
+  --ring: #1f6f5a;
   --chart-1: var(--primary);
   --chart-2: var(--secondary);
   --chart-3: var(--leaf);
@@ -106,6 +104,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
@@ -114,7 +113,6 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "kern";
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -152,89 +150,105 @@
   }
 }
 
-/* Small uppercase label above headings. */
-@utility eyebrow {
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  line-height: 1.4;
-}
-
 @utility display-xl {
-  font-size: clamp(2.6rem, 6.4vw, 5.25rem);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.1rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 @utility display-lg {
-  font-size: clamp(2rem, 4.2vw, 3.5rem);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 @utility display-md {
-  font-size: clamp(1.4rem, 2.2vw, 1.875rem);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
-/* Legibility scrim over the hero photograph. */
-@utility hero-scrim {
-  background:
-    linear-gradient(
-      to bottom,
-      color-mix(in oklab, var(--foreground) 50%, transparent) 0%,
-      transparent 22%
-    ),
-    linear-gradient(
-      to top,
-      color-mix(in oklab, var(--foreground) 82%, transparent) 0%,
-      color-mix(in oklab, var(--foreground) 52%, transparent) 45%,
-      color-mix(in oklab, var(--foreground) 12%, transparent) 80%
-    );
+@layer components {
+  .section {
+    padding-block: 3rem;
+  }
 
   @media (min-width: 64rem) {
-    background:
-      linear-gradient(
-        to bottom,
-        color-mix(in oklab, var(--foreground) 42%, transparent) 0%,
-        transparent 20%
-      ),
-      linear-gradient(
-        to right,
-        color-mix(in oklab, var(--foreground) 74%, transparent) 0%,
-        color-mix(in oklab, var(--foreground) 46%, transparent) 42%,
-        transparent 78%
-      );
-  }
-}
-
-/* Scroll reveal: hidden only once JavaScript has marked the element. */
-@utility reveal {
-  &[data-reveal="hidden"] {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
-  &[data-reveal="shown"] {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 0.8s var(--ease-soft),
-      transform 0.8s var(--ease-soft);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    &[data-reveal] {
-      opacity: 1;
-      transform: none;
-      transition: none;
+    .section {
+      padding-block: 5rem;
     }
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    padding-inline: 1.5rem;
+    font-weight: 700;
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  .btn-outline {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+
+  .btn-ghost-light {
+    border-color: rgb(255 255 255 / 0.55);
+  }
+
+  .field {
+    width: 100%;
+    min-width: 0;
+    height: 3rem;
+    border: 1px solid var(--input);
+    border-radius: var(--radius);
+    background: var(--background);
+    padding-inline: 0.75rem;
+    /* 16px keeps iOS from zooming the page on focus. */
+    font-size: 1rem;
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--destructive);
+  }
+
+  .chip {
+    display: inline-flex;
+    min-height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    border: 1px solid var(--input);
+    border-radius: 999px;
+    padding-inline: 1rem;
+  }
+
+  .chip:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .chip:has(input:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 }

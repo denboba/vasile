@@ -90,7 +90,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Servicii profesionale de curățenie pentru locuințe și spații comerciale în București și împrejurimi.",
       },
       { name: "author", content: "FirstVille Cleaning Services" },
-      { name: "theme-color", content: "#173F35" },
+      { name: "theme-color", content: "#123D34" },
       { property: "og:site_name", content: "FirstVille Cleaning Services" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap",
       },
     ],
   }),

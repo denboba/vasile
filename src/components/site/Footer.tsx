@@ -1,54 +1,50 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { business } from "@/config/business";
 import { useSite } from "@/i18n/site-context";
+import { buildWhatsappUrl } from "@/lib/quote";
+
 import { BrandMark } from "./BrandMark";
 
 export function Footer() {
   const { t } = useSite();
-  const number = business.contact.whatsapp.replace(/\D/g, "");
+  const whatsapp = buildWhatsappUrl(business.contact.whatsapp);
+  const phone: string = business.contact.phone;
+  const email: string = business.contact.email;
+
   return (
-    <footer className="bg-primary py-12 text-primary-foreground">
+    <footer className="border-t border-border pb-28 pt-10 lg:pb-10">
       <div className="site-container">
-        <div className="grid gap-10 border-b border-primary-foreground/20 pb-12 md:grid-cols-2 lg:grid-cols-4">
-          <div className="lg:col-span-2">
-            <BrandMark />
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-primary-foreground/70">
-              {t.footer.description}
-            </p>
-          </div>
-          <div>
-            <h2 className="eyebrow text-secondary">{t.footer.servicesTitle}</h2>
-            <ul className="mt-5 space-y-3 text-sm text-primary-foreground/80">
-              {t.services.items.map((item) => (
-                <li key={item.id}>
-                  <a href="#services" className="hover:text-white">
-                    {item.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="eyebrow text-secondary">{t.footer.contactTitle}</h2>
-            <a
-              href={`https://wa.me/${number}`}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-5 inline-flex items-center gap-2 text-sm hover:text-white"
-            >
-              {business.contact.whatsapp}
-              <ArrowUpRight className="size-4" />
-            </a>
-            <p className="mt-3 text-sm text-primary-foreground/70">{t.footer.area}</p>
-          </div>
-        </div>
-        <div className="flex flex-col gap-4 pt-7 text-xs text-primary-foreground/65 sm:flex-row sm:items-center sm:justify-between">
+        <BrandMark className="text-primary" />
+        <p className="mt-3 max-w-sm">{t.footer.description}</p>
+        <ul className="mt-4 flex flex-col font-semibold text-primary sm:flex-row sm:gap-8">
+          {whatsapp ? (
+            <li>
+              <a href={whatsapp} target="_blank" rel="noreferrer" className="inline-block py-2">
+                WhatsApp {business.contact.whatsapp}
+              </a>
+            </li>
+          ) : null}
+          {phone ? (
+            <li>
+              <a href={`tel:${phone.replace(/\s/g, "")}`} className="inline-block py-2">
+                {phone}
+              </a>
+            </li>
+          ) : null}
+          {email ? (
+            <li>
+              <a href={`mailto:${email}`} className="inline-block py-2">
+                {email}
+              </a>
+            </li>
+          ) : null}
+        </ul>
+        <div className="mt-8 flex flex-col gap-2 border-t border-border pt-5 text-sm text-muted-foreground sm:flex-row sm:justify-between">
           <p>
             © {new Date().getFullYear()} {business.name}. {t.footer.rights}
           </p>
-          <a href="#top" className="inline-flex items-center gap-2 hover:text-white">
+          <p>{t.footer.photos}</p>
+          <a href="#top" className="underline">
             {t.footer.backToTop}
-            <ArrowUp className="size-3" />
           </a>
         </div>
       </div>
