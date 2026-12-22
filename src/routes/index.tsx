@@ -23,48 +23,56 @@ export const Route = createFileRoute("/")({
     const lang: Lang = match.search.lang === "en" ? "en" : "ro";
     const canonical = siteOrigin ? `${siteOrigin}/?lang=${lang}` : undefined;
     const imageUrl = siteOrigin ? `${siteOrigin}${images.hero.src}` : undefined;
+    // A demo must announce itself in the tab and link preview too.
+    const { demoNotice, meta } = content[lang];
+    const title = business.demo ? `Demo | ${meta.title}` : meta.title;
+    const description = business.demo ? `${demoNotice}. ${meta.description}` : meta.description;
     return {
       meta: [
-        { title: content[lang].meta.title },
-        { name: "description", content: content[lang].meta.description },
+        { title },
+        { name: "description", content: description },
+        ...(business.demo ? [{ name: "robots", content: "noindex, nofollow" }] : []),
         { name: "author", content: business.name },
-        { property: "og:title", content: content[lang].meta.title },
-        { property: "og:description", content: content[lang].meta.description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { property: "og:locale", content: lang === "ro" ? "ro_RO" : "en_GB" },
         ...(imageUrl ? [{ property: "og:image", content: imageUrl }] : []),
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: content[lang].meta.title },
-        { name: "twitter:description", content: content[lang].meta.description },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
         ...(imageUrl ? [{ name: "twitter:image", content: imageUrl }] : []),
       ],
       links: canonical ? [{ rel: "canonical", href: canonical }] : [],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "CleaningService",
-            name: business.name,
-            ...(siteOrigin ? { url: siteOrigin } : {}),
-            ...(imageUrl ? { image: imageUrl } : {}),
-            areaServed: [{ "@type": "City", name: lang === "ro" ? "București" : "Bucharest" }],
-            contactPoint: {
-              "@type": "ContactPoint",
-              contactType: "customer service",
-              telephone: business.contact.whatsapp,
+      // No business listing data while this is only a demo.
+      scripts: business.demo
+        ? []
+        : [
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "CleaningService",
+                name: business.name,
+                ...(siteOrigin ? { url: siteOrigin } : {}),
+                ...(imageUrl ? { image: imageUrl } : {}),
+                areaServed: [{ "@type": "City", name: lang === "ro" ? "București" : "Bucharest" }],
+                contactPoint: {
+                  "@type": "ContactPoint",
+                  contactType: "customer service",
+                  telephone: business.contact.whatsapp,
+                },
+                hasOfferCatalog: {
+                  "@type": "OfferCatalog",
+                  name: lang === "ro" ? "Servicii de curățenie" : "Cleaning services",
+                  itemListElement: Object.values(content[lang].serviceNames).map((name) => ({
+                    "@type": "Offer",
+                    itemOffered: { "@type": "Service", name },
+                  })),
+                },
+              }),
             },
-            hasOfferCatalog: {
-              "@type": "OfferCatalog",
-              name: lang === "ro" ? "Servicii de curățenie" : "Cleaning services",
-              itemListElement: Object.values(content[lang].serviceNames).map((name) => ({
-                "@type": "Offer",
-                itemOffered: { "@type": "Service", name },
-              })),
-            },
-          }),
-        },
-      ],
+          ],
     };
   },
   component: Index,

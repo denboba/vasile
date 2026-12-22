@@ -36,6 +36,11 @@ export function Navigation() {
       >
         {t.nav.skip}
       </a>
+      {business.demo ? (
+        <p className="bg-accent px-4 py-1.5 text-center text-sm font-semibold leading-tight text-accent-foreground">
+          {t.demoNotice}
+        </p>
+      ) : null}
       <div className="site-container flex h-16 items-center justify-between gap-4">
         <a href="#top" aria-label="FirstVille Cleaning Services" className="shrink-0 text-primary">
           <BrandMark />

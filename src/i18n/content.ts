@@ -24,6 +24,7 @@ export const propertyIds: readonly PropertyId[] = [
 ];
 
 const ro = {
+  demoNotice: "Demo, nu este site-ul oficial FirstVille",
   meta: {
     title: "Firmă de curățenie în București | FirstVille",
     description:
@@ -226,6 +227,7 @@ const ro = {
 export type Content = typeof ro;
 
 const en: Content = {
+  demoNotice: "Demo, not the official FirstVille website",
   meta: {
     title: "Cleaning company in Bucharest | FirstVille",
     description:
