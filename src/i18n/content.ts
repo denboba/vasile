@@ -49,7 +49,7 @@ const ro = {
     primary: "Solicită o ofertă gratuită",
     secondary: "Descoperă serviciile",
     facts: ["București și împrejurimi", "Locuințe și spații comerciale", "Ofertă gratuită"],
-    imageAlt: "O persoană curățând un blat de bucătărie cu o lavetă și un pulverizator",
+    imageAlt: "O femeie în ținută de lucru ștergând un blat de bucătărie cu o lavetă, într-un apartament",
     imageNote: "Fotografie ilustrativă; nu prezintă personalul FirstVille.",
   },
   services: {
@@ -70,7 +70,7 @@ const ro = {
         id: "commercial" as ServiceId,
         title: "Curățenie birouri și spații comerciale",
         text: "Curățenie pentru birouri și spații comerciale, cu detaliile discutate în funcție de proprietate.",
-        alt: "Lucrător măturând pardoseala într-un spațiu de birou cu rafturi și dosare",
+        alt: "Bărbat în ținută de lucru spălând pardoseala cu un mop plat într-un birou",
       },
       {
         id: "deep" as ServiceId,
@@ -94,7 +94,7 @@ const ro = {
         id: "eco" as ServiceId,
         title: "Soluții de curățenie ecologice",
         text: "Discută cu noi despre soluțiile ecologice și opțiunile potrivite pentru lucrarea ta.",
-        alt: "Persoană cu mănuși curățând o masă într-un spațiu interior modern",
+        alt: "Femeie cu șorț ștergând o masă de lemn cu o lavetă, lângă un pulverizator din sticlă",
       },
     ],
     also: "Cerințele speciale, frecvența și detaliile proprietății pot fi discutate înainte de ofertă.",
@@ -348,7 +348,7 @@ const en: Content = {
     primary: "Request a free quote",
     secondary: "Discover our services",
     facts: ["Bucharest and surroundings", "Homes and commercial spaces", "Free quote"],
-    imageAlt: "A person cleaning a kitchen counter with a cloth and spray bottle",
+    imageAlt: "A woman in workwear wiping a kitchen worktop with a cloth in an apartment",
     imageNote: "Illustrative photo; it does not show FirstVille staff.",
   },
   services: {
@@ -369,7 +369,7 @@ const en: Content = {
         id: "commercial",
         title: "Office and commercial cleaning",
         text: "Cleaning for offices and commercial spaces, with details discussed for the property.",
-        alt: "A worker sweeping the floor in an office with shelves and files",
+        alt: "A man in workwear mopping the floor with a flat mop in an office",
       },
       {
         id: "deep",
@@ -393,7 +393,7 @@ const en: Content = {
         id: "eco",
         title: "Ecological cleaning solutions",
         text: "Ask us about ecological solutions and the options suited to your cleaning needs.",
-        alt: "A person wearing gloves cleaning a table in a modern interior",
+        alt: "A woman in an apron wiping a wooden table with a cloth, next to a glass spray bottle",
       },
     ],
     also: "Special requirements, cleaning frequency and property details can be discussed before a quote.",

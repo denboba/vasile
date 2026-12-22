@@ -19,7 +19,7 @@ export function Hero() {
         alt={t.hero.imageAlt}
         sizes="100vw"
         priority
-        className="absolute inset-0 -z-20 object-[22%_center] sm:object-[34%_center] lg:object-center"
+        className="absolute inset-0 -z-20 object-[63%_center] sm:object-[66%_center] lg:object-center"
       />
       <div aria-hidden="true" className="hero-scrim absolute inset-0 -z-10" />
 
