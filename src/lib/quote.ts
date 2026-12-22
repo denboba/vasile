@@ -103,13 +103,14 @@ export interface QuoteMessageLabels {
   location: string;
   preferredDate: string;
   message: string;
+  focus?: string;
 }
 
 /** Build a WhatsApp message from a validated request; omit empty optional fields. */
 export function buildQuoteMessage(
   values: QuoteValues,
   labels: QuoteMessageLabels,
-  display: { service: string; propertyType: string },
+  display: { service: string; propertyType: string; focus?: readonly string[] },
 ): string {
   const lines = [
     labels.greeting,
@@ -120,6 +121,9 @@ export function buildQuoteMessage(
     `${labels.propertyType}: ${display.propertyType}`,
   ];
   if (values.surface) lines.push(`${labels.surface}: ${values.surface} m²`);
+  if (display.focus?.length && labels.focus) {
+    lines.push(`${labels.focus}: ${display.focus.join(", ")}`);
+  }
   if (values.location) lines.push(`${labels.location}: ${values.location}`);
   if (values.preferredDate) lines.push(`${labels.preferredDate}: ${values.preferredDate}`);
   if (values.message) lines.push(`${labels.message}: ${values.message}`);

@@ -72,6 +72,17 @@ describe("quote request", () => {
     expect(full).toContain("Mesaj: După renovare");
   });
 
+  it("lists the chosen focus areas, and omits the line when there are none", () => {
+    const display = { service: "Curățenie generală", propertyType: "Casă" };
+    const withLabel = { ...labels, focus: "Atenție la" };
+    expect(
+      buildQuoteMessage(valid, withLabel, { ...display, focus: ["Baie", "Geamuri"] }),
+    ).toContain("Atenție la: Baie, Geamuri");
+    expect(buildQuoteMessage(valid, withLabel, { ...display, focus: [] })).not.toContain(
+      "Atenție la",
+    );
+  });
+
   it("requires only name, phone, service and property type", () => {
     const result = validateQuote(emptyQuote);
     expect(result.ok).toBe(false);

@@ -1,65 +1,49 @@
-import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
 import { business } from "@/config/business";
 import { useSite } from "@/i18n/site-context";
 import { buildWhatsappUrl } from "@/lib/quote";
 
-import { Reveal } from "./Reveal";
+import { images } from "./images";
+import { Photo } from "./Photo";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function ServiceArea() {
   const { t } = useSite();
-  const areaCheckUrl = buildWhatsappUrl(business.contact.whatsapp, t.area.whatsappGreeting);
+  const url = buildWhatsappUrl(business.contact.whatsapp, t.area.whatsappGreeting);
 
   return (
-    <section aria-labelledby="area-title" className="bg-muted py-24 lg:py-36">
-      <div className="site-container grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
-        <Reveal className="lg:col-span-5">
-          <p className="eyebrow text-leaf">{t.area.label}</p>
-          <h2 id="area-title" className="display-lg mt-5">
+    <section id="area" aria-labelledby="area-title" className="section bg-muted">
+      <div className="site-container grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 id="area-title" className="display-lg">
             {t.area.title}
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{t.area.text}</p>
-          <Button asChild variant="outline" size="xl" className="mt-10 w-full sm:w-auto">
-            <a href="#contact">
+          <p className="mt-4 max-w-lg text-lg leading-relaxed">{t.area.text}</p>
+          <ul className="mt-6 grid grid-cols-3 gap-px overflow-hidden rounded-md border border-border bg-border">
+            {t.area.places.map((place) => (
+              <li key={place} className="bg-background py-3 text-center font-semibold">
+                {place}
+              </li>
+            ))}
+          </ul>
+          {url ? (
+            <a
+              href={url}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-primary mt-6 w-full sm:w-auto"
+            >
+              <WhatsAppIcon className="size-5" />
               {t.area.cta}
-              <ArrowUpRight strokeWidth={1.5} />
             </a>
-          </Button>
-        </Reveal>
-
-        <Reveal className="lg:col-span-7" delay={120}>
-          <div className="flex min-h-[26rem] flex-col justify-between gap-12 rounded-xl bg-primary p-8 text-primary-foreground shadow-sm sm:p-12 lg:min-h-[30rem]">
-            <div>
-              <span className="inline-flex size-14 items-center justify-center rounded-full bg-primary-foreground/10 text-secondary">
-                <MapPin className="size-7" strokeWidth={1.5} aria-hidden="true" />
-              </span>
-              <p className="eyebrow mt-8 text-secondary">{t.area.primaryLabel}</p>
-              <p className="display-lg mt-4">{t.area.city}</p>
-              <p className="mt-4 max-w-md text-lg leading-relaxed text-primary-foreground/80">
-                {t.area.surroundings}
-              </p>
-            </div>
-            <div className="border-t border-primary-foreground/20 pt-6">
-              <p className="mb-5 text-sm leading-relaxed text-primary-foreground/80">
-                {t.area.availabilityNote}
-              </p>
-              <a
-                href={areaCheckUrl ?? "#contact"}
-                target={areaCheckUrl ? "_blank" : undefined}
-                rel={areaCheckUrl ? "noreferrer" : undefined}
-                className="group inline-flex min-h-12 items-center gap-3 rounded-md bg-primary-foreground px-5 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary-foreground/90 focus-visible:outline-primary-foreground motion-reduce:transition-none"
-              >
-                <MessageCircle className="size-4" aria-hidden="true" />
-                {t.area.whatsappCta}
-                <ArrowUpRight
-                  className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
-                  aria-hidden="true"
-                />
-              </a>
-            </div>
-          </div>
-        </Reveal>
+          ) : null}
+        </div>
+        <div className="aspect-[5/4] overflow-hidden rounded-md">
+          <Photo
+            image={images.area}
+            alt={t.area.imageAlt}
+            sizes="(min-width: 1024px) 45vw, 100vw"
+          />
+        </div>
       </div>
     </section>
   );

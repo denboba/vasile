@@ -6,15 +6,12 @@ import { images } from "@/components/site/images";
 import { Navigation } from "@/components/site/Navigation";
 import { Hero } from "@/components/site/Hero";
 import { Services } from "@/components/site/Services";
-import { About } from "@/components/site/About";
-import { WhyChooseUs } from "@/components/site/WhyChooseUs";
 import { Process } from "@/components/site/Process";
-import { Gallery } from "@/components/site/Gallery";
 import { ServiceArea } from "@/components/site/ServiceArea";
 import { Faq } from "@/components/site/Faq";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
-import { WhatsAppFloat } from "@/components/site/WhatsAppFloat";
+import { MobileBar } from "@/components/site/MobileBar";
 
 const siteOrigin = (import.meta.env["VITE_SITE_URL"] ?? "").replace(/\/$/, "");
 
@@ -77,20 +74,17 @@ function Index() {
   const { lang } = Route.useSearch();
   return (
     <SiteProvider initialLang={lang}>
+      <Navigation />
       <main id="main">
-        <Navigation />
         <Hero />
         <Services />
-        <About />
-        <WhyChooseUs />
+        <Contact />
         <Process />
-        <Gallery />
         <ServiceArea />
         <Faq />
-        <Contact />
-        <Footer />
-        <WhatsAppFloat />
       </main>
+      <Footer />
+      <MobileBar />
     </SiteProvider>
   );
 }
